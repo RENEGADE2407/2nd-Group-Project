@@ -4,6 +4,7 @@
 #include "Utils.h"
 #include <fstream>
 #include <iostream>
+#include <iomanip>
 using namespace std;
 
 // Facility ID validation function
@@ -134,4 +135,80 @@ void FacilityDatabase::searchById(string id) const {
     } else {
         cout << "Found: " << result->toString() << endl;
     }
+}
+
+// this searches the complete name and ignores capitalization and outer spaces
+void FacilityDatabase::searchByName(string name) const {
+    name = Utils::trim(name);
+    if (name.empty()) {
+        cout << "Error: facility name cannot be blank." << endl;
+        return;
+    }
+    int matches = 0;
+    for (int i = 0; i < (int)facilities.size(); i++) {
+        if (Utils::equalsIgnoreCase(facilities[i].name, name)) {
+            cout << facilities[i].toString() << endl;
+            matches++;
+        }
+    }
+    if (matches == 0) {
+        cout << "No facilities found with the name '" << name << "'." << endl;
+    }
+    cout << "Matches: " << matches << endl;
+}
+
+// this searches by complete category and ingores capitalization and outer spaces
+void FacilityDatabase::searchByCategory(string category) const {
+    category = Utils::trim(category);
+    if (category.empty()) {
+        cout << "Error: category cannot be blank." << endl;
+        return;
+    }
+    int matches = 0;
+    for (int i = 0; i < (int)facilities.size(); i++) {
+        if (Utils::equalsIgnoreCase(facilities[i].category, category)) {
+            cout << facilities[i].toString() << endl;
+            matches++;
+        }
+    }
+    if (matches == 0) {
+        cout << "No facilities found in the category '" << category << "'." << endl;
+    }
+    cout << "Matches: " << matches << endl;
+}
+// counts facilities per category
+void FacilityDatabase::categoryReport() const {
+    if (facilities.empty()) {
+        cout << "No facilities are available for the category report." << endl;
+        cout << "Total facilities: 0" << endl;
+        return;
+    }
+    
+    vector<string> categoryNames;   // first known spelling of each category
+    vector<int> categoryCounts;     // how many facilities are in each category
+    for (int i = 0; i < (int)facilities.size(); i++) {
+        int found = -1;
+        for (int j = 0; j < (int)categoryNames.size(); j++) {
+            if (Utils::equalsIgnoreCase(categoryNames[j], facilities[i].category)) {
+                found = j;
+            }
+        }
+        if (found == -1) {
+            categoryNames.push_back(facilities[i].category);
+            categoryCounts.push_back(1);
+        } else {
+            categoryCounts[found]++;
+        }
+    }
+
+    int total = (int)facilities.size();   // its never 0 here so there is no divide by 0
+    cout << "Category | Count | Percentage" << endl;
+    cout << fixed << setprecision(1);
+    for (int i = 0; i < (int)categoryNames.size(); i++) {
+        double percent = 100.0 * categoryCounts[i] / total;
+        cout << categoryNames[i] << " | " << categoryCounts[i] << " | " << percent << "%" << endl;
+    }
+    cout << "Total | " << total << " | 100.0%" << endl;
+    cout.unsetf(ios::floatfield);
+    cout.precision(6);
 }

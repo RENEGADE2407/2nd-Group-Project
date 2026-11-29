@@ -69,7 +69,7 @@ int main(int argc, char* argv[])
   int menuChoice = -1;
 
   //this is the main menu while loop
-  while(menuChoice != 18)
+  while(menuChoice != 0 && menuChoice != 18)
     {
       cout << "======= CAMPUS INFORMATION SYSTEM =======" << endl;
       cout << "1. View all facilities" <<                    endl;
@@ -133,17 +133,21 @@ int main(int argc, char* argv[])
           //**Search facility by name**
           case 3:
             {
-              
-              //NEEDS TO BE FILLED IN 
+              cout << "Enter facility name: ";
+              string name;
+              getline(cin, name);
+              facilities.searchByName(name);
               break;
-              
-            }
+              }
 
           //**Search facility by category**
           case 4:
             {
-
-              //NEEDS TO BE FILLED IN
+              cout << "Enter category: ";
+              string category;
+              getline(cin, category);
+              facilities.searchByCategory(category);
+              
               break;
               
             }
@@ -260,8 +264,8 @@ int main(int argc, char* argv[])
           //**Facility category report**
           case 16:
             {
-
-              //NEEDS TO BE FILLED IN
+              facilities.categoryReport();
+              
               break;
               
             }
@@ -276,6 +280,7 @@ int main(int argc, char* argv[])
             }
 
           //**Exit**
+          case 0:
           case 18:
             {
               cout << "Thank you for using the Campus Information System. Goodbye!" << endl;
