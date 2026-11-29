@@ -69,7 +69,7 @@ int main(int argc, char* argv[])
   int menuChoice = -1;
 
   //this is the main menu while loop
-  while(menuChoice != 18)
+  while(menuChoice != 0 && menuChoice != 18)
     {
       cout << "======= CAMPUS INFORMATION SYSTEM =======" << endl;
       cout << "1. View all facilities" <<                    endl;
@@ -89,7 +89,7 @@ int main(int argc, char* argv[])
       cout << "15. Department statistics" <<                 endl;
       cout << "16. Facility category report" <<              endl;
       cout << "17. Graph connectivity report" <<             endl;
-      cout << "0. Exit" <<                                  endl;
+      cout << "18. Exit" <<                                  endl;
       
 
       cout << endl;
@@ -280,6 +280,7 @@ int main(int argc, char* argv[])
             }
 
           //**Exit**
+          case 0:
           case 18:
             {
               cout << "Thank you for using the Campus Information System. Goodbye!" << endl;
