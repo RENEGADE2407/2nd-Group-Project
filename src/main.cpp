@@ -136,7 +136,7 @@ int main(int argc, char* argv[])
               cout << "Enter facility name: ";
               string name;
               getline(cin, name);
-              facilities.searchByName(name)
+              facilities.searchByName(name);
               break;
               }
 
