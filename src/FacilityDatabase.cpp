@@ -137,6 +137,7 @@ void FacilityDatabase::searchById(string id) const {
     }
 }
 
+// this searches the complete name and ignores capitalization and outer spaces
 void FacilityDatabase::searchByName(string name) const {
     name = Utils::trim(name);
     if (name.empty()) {
@@ -146,6 +147,26 @@ void FacilityDatabase::searchByName(string name) const {
     int matches = 0;
     for (int i = 0; i < (int)facilities.size(); i++) {
         if (Utils::equalsIgnoreCase(facilities[i].name, name)) {
+            cout << facilities[i].toString() << endl;
+            matches++;
+        }
+    }
+    if (matches == 0) {
+        cout << "No facilities found with the name '" << name << "'." << endl;
+    }
+    cout << "Matches: " << matches << endl;
+}
+
+// this searches by complete category and ingores capitalization and outer spaces
+void FacilityDatabase::searchByCategory(string category) const {
+    category = Utils::trim(category);
+    if (category.empty()) {
+        cout << "Error: category cannot be blank." << endl;
+        return;
+    }
+    int matches = 0;
+    for (int i = 0; i < (int)facilities.size(); i++) {
+        if (Utils::equalsIgnoreCase(facilities[i].category, category)) {
             cout << facilities[i].toString() << endl;
             matches++;
         }
