@@ -1,0 +1,5 @@
+# CRLF file
+F001|Main Reading Room|Library|Library
+
+F002|Room #5|  gym  |Recreation
+  F003 | Lab | Science Building | Computer Lab
