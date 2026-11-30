@@ -19,6 +19,7 @@ Member A - Facilities and hash table
   - Facility ID search and "view all facilities"
   Files: Facility.h, Facility.cpp, FacilityDatabase.h, FacilityDatabase.cpp,
         HashTable.h, HashTable.cpp.
+  - Own tests: Section A of test_results.txt
 
 Member B - Campus graph and BFS
   - include/CampusGraph.h, src/CampusGraph.cpp
