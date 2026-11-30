@@ -387,6 +387,46 @@ A-12 | Blank facility ID search
             (for example, F001).
   Result:   PASS
 
+
+
+Teammate Module Code Review - department tree
+Reviewer: Benjamin Constantin (Member A)
+Module reviewed: department general tree
+Files reviewed:
+src/DepartmentTree.cpp
+include/DepartmentTree.h
+include/DepartmentNode.h
+
+Review
+DepartmentNode struct
+- stores department name, a pointer to its parent and a vector of pointers to its children
+- because a new node doesn't have a parent yet the constructor sets parent to nullptr
+
+LoadDepartments()
+- Uses getline() to read departments.txt file line by line.
+- The line numbers in the warnings are correct because blank lines and comments are skipped but still counted
+- if there is no separator, a name is empty or duplicate or the parent hasn't been added yet, and each line is split at the | and rejected with the file name and line number
+- all other departments are added to the children of their parents in the order that they are in the file. The first department is made the root of the tree if its parent is NONE.
+
+AddDepartment() and FindDepartment()
+- if the tree is empty, the new department becomes the root without needing a parent, and AddDepartment() rejects blank and duplicate names
+- capital letters don't matter since FindDepartment() lowercases the names before comparing
+
+Search, Display, and traversals
+- GetDepth() calculates the number of steps needed to reach the root, while Search4Department() displays the name, parent, number of children, and depth
+- For each level we need to print 4 spaces in DisplayHierarchy().
+- level-order uses a queue, postorder prints a department after its children, and preorder prints a department before them
+
+DisplayStatistics() and DeleteTree()
+- for an empty tree, statistics display 0, 0, and N/A; a tree with just a root should display height 0
+- DeleteTree() should free memory because it deletes the node after the children
+
+Things I noticed
+- if the departments.txt file can't be opened, LoadDepartments() prints the error and returns before the accepted/rejected line, so there is no summary
+- LoadDepartments() only looks for the first |, meaning a line like Physiscs|College of Science|Extra would be rejected, and the warning would say the parent wasn't found instead of mentioning the field count
+
+Overall the code was written in a general tree manner with loading, adding, searching, displaying, and traversing. The code was very easy to follow and the two things that I noticed were not major and were just about the warning messages.
+
 ==============================================================================
 SECTION C: DEPARTMENT TREE (Member C)
 ==============================================================================
