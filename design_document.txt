@@ -84,6 +84,24 @@ distances, then "Reachable: N of total". An unknown start prints an error and
 returns to the menu; an isolated start shows only itself. The same graph and
 BFS routine are reused by display and statistics.
 
+Shortest path: the same BFS routine also records a PARENT for each building at
+the moment it is first discovered. The route is rebuilt by following parents
+from the destination back to the start, then printed in forward order, one
+building per line, followed by the number of connections (the destination's
+BFS distance). Because neighbors are scanned in insertion order and a parent
+is set only at first discovery, equally short routes are decided by neighbor
+insertion order (Library to Gym goes through Student Union). Start equal to
+destination prints that building and 0 connections; an unknown start or
+destination is named in an error; an unreachable destination prints a no-path
+message.
+ 
+Connectivity report: computed from the same adjacency list. The highest
+degree is found with one scan and EVERY building tied for it is listed;
+isolated buildings are those with degree 0 ("None" if there are none); the
+number of connected components is counted by starting a BFS from each
+building not yet visited. With no buildings it prints a clear message and
+zero totals.
+
 ------------------------------------------------------------------------------
 3. DEPARTMENT TREE (Member C)
 ------------------------------------------------------------------------------
