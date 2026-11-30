@@ -153,6 +153,7 @@ void CampusGraph::loadConnections(const string& dataDir) {
 int CampusGraph::buildingCount() const { return static_cast<int>(names_.size()); }
 int CampusGraph::connectionCount() const { return edgeCount_; }
 int CampusGraph::degree(int index) const {
+    if (index < 0 || index >= buildingCount()) return -1;
     return static_cast<int>(adjacency_[index].size());
 }
 
@@ -206,6 +207,7 @@ void CampusGraph::displayCountsAndDegrees() const {
 CampusGraph::BfsResult CampusGraph::runBfs(int start) const {
     BfsResult result;
     result.distance.assign(names_.size(), -1);
+    result.parent.assign(names_.size(), -1);
     queue<int> q;
     result.distance[start] = 0;     
     q.push(start);
@@ -217,6 +219,7 @@ CampusGraph::BfsResult CampusGraph::runBfs(int start) const {
             int next = adjacency_[current][i];
             if (result.distance[next] == -1) {
                 result.distance[next] = result.distance[current] + 1;
+                result.parent[next] = current;
                 q.push(next);
             }
         }
