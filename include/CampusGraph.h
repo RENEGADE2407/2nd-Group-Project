@@ -36,6 +36,10 @@ public:
     void displayCountsAndDegrees() const; 
     // BFS from the named building
     bool bfsReachable(const string& startName) const; // BFS-1..3
+    // Fewest-connections route
+    bool shortestPath(const string& startName, const string& destName) const;
+    // Graph connectivity report
+    void displayConnectivityReport() const;
 
 private:
     vector<string> names_;
@@ -46,6 +50,7 @@ private:
     struct BfsResult {
         vector<int> order;
         vector<int> distance;
+        vector<int> parent;
     };
     BfsResult runBfs(int start) const;
     static string joinPath(const string& dir, const string& file);
