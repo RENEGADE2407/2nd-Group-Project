@@ -27,6 +27,8 @@ Member B - Campus graph and BFS
         (filename, line number, reason), and load summaries
       * Graph display, building/connection counts, and degrees
       * BFS reachability (queue plus visited marked at enqueue)
+      * Shortest path (BFS with parent tracking)
+      * Graph connectivity report
   - include/Utils.h: shared string helpers (trim, case-insensitive compare,
     comment detection, field splitting) used by the team
   - Own test data: testdata/graph_edge_cases/
