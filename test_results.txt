@@ -148,6 +148,147 @@ B-17 | Repeated operations after errors (via menu)
   Result:   PASS
 
 
+Teammate Module Code Review – Department
+Reviewer: Drake Thompson (Member B)
+Module Reviewed: Department Tree
+Files Reviewed: 
+  src/DepartmentTree.cpp
+  include/DepartmentTree.h
+  include/DepartmentNode.h
+
+Review Summary and Findings
+DepartmentTree() Constructor
+  Properly initializes the department tree by setting root to nullptr.
+  Establishes an empty tree before any departments are loaded or manually added.
+  This prevents the root pointer from containing an uninitialized memory address.
+
+~DepartmentTree() Destructor
+  Properly calls DeleteTree(root) when the DepartmentTree object is destroyed.
+  Ensures dynamically allocated department nodes are deleted instead of leaving allocated memory behind.
+  Helps prevent memory leaks when the program finishes.
+
+DeleteTree() Function
+  Properly checks whether the current node is nullptr before attempting to delete it.
+  Uses a for loop to visit every child in the current node's children vector.
+  Recursively calls DeleteTree() on each child to delete the entire department hierarchy.
+  Deletes the current node after its children have been deleted.
+  This provides proper cleanup of the dynamically allocated tree structure.
+
+FindDepartment() Function
+  Properly searches the department tree for a department using its name.
+  Checks whether the tree is empty before beginning the search.
+  Uses a vector of DepartmentNode pointers named pending to keep track of departments that still need to be searched.
+  Starts the search at the root node.
+  Uses a while loop to continue searching until every department has been checked or the requested department is found.
+  Uses LowercaseName() to compare department names without being affected by capitalization.
+  Adds each current department's children to the pending vector so they can also be searched.
+  Properly returns the department pointer when a match is found and nullptr when no matching department exists.
+
+LoadDepartments() Function
+  Properly opens the department data file using an ifstream.
+  Checks whether the file opened successfully and displays an error message if it cannot be accessed.
+  Uses getline() to read the department file one line at a time.
+  Tracks the current line number and counts accepted and rejected department records.
+  Removes leading and trailing whitespace using RemoveWhiteSpace().
+  Skips blank lines and comment lines beginning with #.
+  Checks whether each record contains the required | separator between the department name and parent name.
+  Separates the department name from its parent name and removes surrounding whitespace from both values.
+  Checks for empty department names and parent names before attempting to add a department.
+  Uses FindDepartment() to prevent duplicate department names.
+  Properly handles the root department by checking whether its parent is listed as NONE.
+  Searches for the specified parent department before adding a child department.
+  Creates new department nodes using new DepartmentNode() and connects them to their parent using the parent pointer and the parent's children vector.
+  Displays the number of accepted and rejected department records after loading the file.
+
+AddDepartment() Function
+  Allows users to manually add departments instead of relying only on the department data file.
+  Removes unnecessary whitespace from the department name before processing it.
+  Checks whether the department name is empty and prevents invalid entries.
+  Uses FindDepartment() to check whether a department with the same name already exists.
+  Properly handles an empty tree by creating the first department as the root node.
+  When a root already exists, checks that a parent department has been provided.
+  Uses FindDepartment() to verify that the specified parent exists before adding the new department.
+  Creates a new department node and assigns its parent pointer.
+  Uses push_back() to add the new department to the parent's children vector.
+  Displays a success or warning message depending on whether the department was added successfully.
+
+GetDepth() Function
+  Calculates the depth of a department by following its parent pointers.
+  Starts with a depth value of zero.
+  Uses a while loop to move upward through the department hierarchy until the root is reached.
+  Increments the depth each time it moves to a parent.
+  Properly returns the number of levels between the selected department and the root.
+
+Search4Department() Function
+  Allows users to search for a department by name.
+  Removes unnecessary whitespace from the search input.
+  Calls FindDepartment() to locate the requested department.
+  Displays a warning message if the department cannot be found.
+  When a department is found, displays its name, parent department, number of direct children, and depth.
+  Properly identifies the root department and displays that it has no parent.
+
+DisplayHierarchy() Function
+  Properly checks whether the department tree is empty before displaying the hierarchy.
+  Uses recursion to display the department tree.
+  Uses the depth parameter to determine how far each department should be indented.
+  Displays the current department before visiting its children.
+  Uses a for loop to visit each child in the order they were added.
+  Provides a clear visual representation of the parent-child relationships within the department structure.
+
+PreorderTraversal() Function
+  Properly checks whether the department tree is empty.
+  Calls the recursive Preorder() function starting at the root.
+  Displays the current department before visiting its children.
+  Uses recursion to visit all departments in preorder.
+  Maintains the order in which children were added to their parents.
+
+PostorderTraversal() Function
+  Properly checks whether the department tree is empty.
+  Calls the recursive Postorder() function starting at the root.
+  Uses a for loop to visit each child before displaying the current department.
+  Displays parent departments only after all their children have been visited.
+  Correctly follows the postorder traversal method.
+
+LevelOrderTraversal() Function
+  Properly checks whether the department tree is empty.
+  Uses a queue to keep track of departments waiting to be visited.
+  Starts by adding the root department to the queue.
+  Retrieves the next department using departmentQueue.front() and removes it using departmentQueue.pop().
+  Displays the current department before adding its children to the queue.
+  Adds children in their insertion order.
+  Correctly visits departments level by level rather than following one branch all the way down.
+
+CountDepartments() Function
+  Uses recursion to count the total number of departments in the tree.
+  Checks whether the current node is nullptr and returns zero if it is.
+  Initializes the count to one for the current department.
+  Uses a for loop to recursively count each child's departments.
+  Adds the results together and returns the total department count.
+
+CountLeaves() Function
+  Properly identifies leaf departments by checking whether their children vector is empty.
+  Returns one when a department has no children.
+  Uses recursion to visit each child when the current department is not a leaf.
+  Adds the number of leaves from each branch to calculate the total number of leaf departments.
+
+GetTreeHeight() Function
+  Uses recursion to calculate the height of the department tree.
+  Returns -1 when the node is nullptr, allowing a leaf department to have a height of zero.
+  Initializes maxHeight to -1.
+  Uses a for loop to calculate the height of every child.
+  Keeps track of the greatest child height.
+  Adds one to the maximum child height to calculate the current node's height.
+  Correctly determines the height based on the longest path from the root to a leaf.
+
+DisplayStatistics() Function
+  Properly checks whether the department tree is empty.
+  Displays zero departments and zero leaves when the tree has no root.
+  Calls CountDepartments() to determine the total number of departments.
+  Calls CountLeaves() to determine the total number of leaf departments.
+  Calls GetTreeHeight() to calculate the overall tree height.
+  Displays all three statistics in a clear format.
+
+
 ==============================================================================
 SECTION A: FACILITIES, HASH TABLE, ID SEARCH (Member A)
 ==============================================================================
