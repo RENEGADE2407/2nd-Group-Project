@@ -176,10 +176,21 @@ int main(int argc, char* argv[])
           //**Find shortest path (BFS)**
           case 8:
             {
+              string startName;
+              string destinationName;
 
-              //NEEDS TO BE FILLED IN
+              cout << "Enter starting building: ";
+              getline(cin, startName);
+              cout << "Enter destination building: ";
+              getline(cin, destinationName);
+
+              if (Utils::trim(startName).empty() ||
+                  Utils::trim(destinationName).empty()) {
+                cout << "Error: building names cannot be blank." << endl;
+              } else {
+                graph.shortestPath(startName, destinationName);
+              }
               break;
-              
             }
 
           //**Add department**
@@ -273,10 +284,8 @@ int main(int argc, char* argv[])
           //**Graph connectivity report**
           case 17:
             {
-
-              //NEEDS TO BE FILLED IN
+              graph.displayConnectivityReport();
               break;
-              
             }
 
           //**Exit**
